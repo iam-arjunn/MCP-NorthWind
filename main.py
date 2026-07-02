@@ -1,10 +1,21 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from app.server import mcp
 
+mcp_app = mcp.http_app()
+
 app = FastAPI(
-    title="Northwind MCP Server"
+    title="Northwind MCP Server",
+    lifespan=mcp_app.lifespan
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],          # Restrict this in production
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 async def root():
@@ -13,13 +24,10 @@ async def root():
         "service": "Northwind MCP"
     }
 
-
 @app.get("/health")
 async def health():
     return {
         "status": "healthy"
     }
 
-
-# Mount MCP endpoint
-app.mount("/mcp", mcp.http_app())
+app.mount("/", mcp_app)
