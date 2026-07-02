@@ -1,0 +1,11 @@
+---
+applications:
+  - name: northwind-mcp
+    memory: 512M
+    disk_quota: 512M
+    instances: 1
+    buildpacks:
+      - python_buildpack
+    command: uvicorn main:app --host 0.0.0.0 --port ${PORT}
+    routes:
+      - route: arjun-northwind-mcp-2026.cfapps.us10-001.hana.ondemand.com
