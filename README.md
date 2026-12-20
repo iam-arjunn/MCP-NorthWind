@@ -93,7 +93,3 @@ This repository includes `manifest.yml`, `Procfile`, `runtime.txt`, and `.cfigno
 ![alt text](image.png)
 
 ---
-
-## Quick Maintenance Tip
-
-- **`.gitignore`:** Currently empty—consider adding `__pycache__/` and `*.pyc` to `.gitignore` so compiled Python bytecode files aren't tracked in Git.
