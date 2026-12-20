@@ -1,4 +1,4 @@
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen) ![Category](https://img.shields.io/badge/Category-Learning-purple)
 
 # MCP-NorthWind
 
